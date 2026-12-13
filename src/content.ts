@@ -418,7 +418,7 @@ export const home = {
   copied: 'Copied',
   orbs: {
     moon: 'A 3D pixel crescent moon',
-    hint: 'Hover or focus to spin it. Drag it, or use the arrow keys, to move it.',
+    hint: 'Move the pointer to turn it left or right. Drag it, or use the arrow keys, to move it.',
     back: 'Put it back',
   },
 }

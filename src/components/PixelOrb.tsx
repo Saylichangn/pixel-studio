@@ -8,8 +8,8 @@ import { cx } from '../lib/cx'
  *  seen through a perspective camera, so it reads as a solid object. */
 const LAYERS = 16
 const STEP = 2.4
-const SPIN_SPEED = 64 // degrees per second while the pointer is on it
-const SETTLE_SPEED = 460 // degrees per second as it finishes its turn
+/** The most it may turn each way, in degrees. */
+const MAX_TURN = 16
 const LIMIT = { x: 84, y: 60 }
 const KEY_STEP = 14
 
@@ -21,78 +21,35 @@ const place = (node: HTMLDivElement | null, x: number, y: number) => {
   if (node) node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
 }
 
-/** A draggable 3D pixel ornament. Hover or focus to spin it, drag to move it. */
+/** A draggable 3D pixel ornament. The pointer turns it 16 degrees each way. */
 export function PixelOrb({ src, label, className }: { src: string; label: string; className?: string }) {
   const shell = useRef<HTMLDivElement>(null)
-  const spin = useRef<HTMLDivElement>(null)
-  const angle = useRef(0)
-  const frame = useRef(0)
-  const clock = useRef(0)
-  const mode = useRef<'idle' | 'spin' | 'settle'>('idle')
+  const turner = useRef<HTMLDivElement>(null)
   const placed = useRef({ x: 0, y: 0 })
   const drag = useRef({ id: -1, startX: 0, startY: 0, originX: 0, originY: 0, x: 0, y: 0, moved: false })
   const [moved, setMoved] = useState(false)
 
   useEffect(() => {
+    if (still()) return
+
+    const turn = (clientX: number) => {
+      const across = clamp((clientX / window.innerWidth) * 2 - 1, -1, 1)
+      if (turner.current) turner.current.style.transform = `rotateY(${(across * MAX_TURN).toFixed(2)}deg)`
+    }
+    const onMove = (e: globalThis.PointerEvent) => {
+      if (e.pointerType === 'mouse') turn(e.clientX)
+    }
+    const faceFront = () => {
+      if (turner.current) turner.current.style.transform = 'rotateY(0deg)'
+    }
+
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('mouseleave', faceFront)
     return () => {
-      cancelAnimationFrame(frame.current)
-      frame.current = 0
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('mouseleave', faceFront)
     }
   }, [])
-
-  const paint = (deg: number) => {
-    if (spin.current) spin.current.style.transform = `rotateY(${deg.toFixed(2)}deg)`
-  }
-
-  const step = (now: number) => {
-    frame.current = 0
-    const dt = clock.current ? Math.min(48, now - clock.current) : 16
-    clock.current = now
-
-    if (mode.current === 'spin') {
-      angle.current = (angle.current + (dt / 1000) * SPIN_SPEED) % 360
-      paint(angle.current)
-      frame.current = requestAnimationFrame(step)
-      return
-    }
-
-    if (mode.current === 'settle' && angle.current > 0.4) {
-      const target = Math.ceil((angle.current + 0.4) / 360) * 360
-      const next = Math.min(target, angle.current + (dt / 1000) * SETTLE_SPEED)
-      if (target - next < 0.8) {
-        angle.current = 0
-        paint(0)
-        mode.current = 'idle'
-        clock.current = 0
-        return
-      }
-      angle.current = next
-      paint(next)
-      frame.current = requestAnimationFrame(step)
-      return
-    }
-
-    angle.current = 0
-    paint(0)
-    mode.current = 'idle'
-    clock.current = 0
-  }
-
-  const spinUp = () => {
-    if (still()) return
-    mode.current = 'spin'
-    if (!frame.current) frame.current = requestAnimationFrame(step)
-  }
-
-  const spinDown = () => {
-    if (still() || mode.current !== 'spin') return
-    if (angle.current < 0.4) {
-      paint(0)
-      return
-    }
-    mode.current = 'settle'
-    if (!frame.current) frame.current = requestAnimationFrame(step)
-  }
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
@@ -109,7 +66,6 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
       moved: false,
     }
     node.style.transition = 'none'
-    spinUp()
     try {
       e.currentTarget.setPointerCapture(e.pointerId)
     } catch {
@@ -187,10 +143,6 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
         onPointerUp={settle}
         onPointerCancel={settle}
         onLostPointerCapture={settle}
-        onPointerEnter={spinUp}
-        onPointerLeave={spinDown}
-        onFocus={spinUp}
-        onBlur={spinDown}
         onKeyDown={onKey}
         onDragStart={(e) => e.preventDefault()}
         className="pixel-orb"
@@ -198,7 +150,7 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
         <span aria-hidden className="pixel-orb__glow" />
         <span aria-hidden className="pixel-orb__shadow" />
         <div aria-hidden className="pixel-orb__body">
-          <div ref={spin} className="pixel-orb__spin">
+          <div ref={turner} className="pixel-orb__spin">
             {Array.from({ length: LAYERS }, (_, i) => (
               <span
                 key={i}

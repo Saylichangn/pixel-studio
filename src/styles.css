@@ -212,8 +212,8 @@
     height: auto;
     filter: drop-shadow(0 1px 1px rgb(20 20 20 / 0.5)) drop-shadow(0 0 7px rgb(255 232 184 / 0.7));
   }
-  /* Two 3D pixel ornaments in the hero: a crescent and a star. Every layer is
-     one copy of the picture, pushed back along Z so the shape has thickness. */
+  /* The 3D pixel crescent in the hero. Every layer is one copy of the
+     picture, pushed back along Z so the shape has thickness. */
   .pixel-orb-group {
     position: relative;
     display: grid;
@@ -264,12 +264,12 @@
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
-    transform: rotateX(-10deg) rotateY(-22deg);
+    transform: rotateX(-8deg);
     transition: transform 420ms var(--ease-out);
   }
   .pixel-orb:hover .pixel-orb__body,
   .pixel-orb:focus-visible .pixel-orb__body {
-    transform: rotateX(-6deg) rotateY(-26deg) translateY(-4px);
+    transform: rotateX(-4deg) translateY(-4px);
   }
   .pixel-orb__spin {
     position: absolute;

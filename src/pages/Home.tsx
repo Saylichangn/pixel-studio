@@ -227,7 +227,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
         </motion.p>
       </div>
 
-      <div className="relative z-30 mt-7 flex animate-rise items-start justify-center sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-[126px] sm:mt-0 sm:justify-between lg:top-[150px]">
+      <div className="relative z-30 mt-7 flex animate-rise justify-center sm:pointer-events-none sm:absolute sm:left-0 sm:top-[126px] sm:mt-0 lg:left-[10%] lg:top-[150px]">
         <PixelOrb
           src={photos.pixelMoon}
           label={home.orbs.moon}
