@@ -51,7 +51,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
     if (e.pointerType !== 'mouse') return
     handle.current?.classList.add('hero-magnifier-on')
     if (!cursor.current) return
-    cursor.current.style.transform = `translate3d(${e.clientX - 12}px, ${e.clientY - 12}px, 0)`
+    cursor.current.style.transform = `translate3d(${e.clientX - 17}px, ${e.clientY - 17}px, 0)`
     cursor.current.style.opacity = '1'
   }
 
@@ -300,10 +300,10 @@ function Hero({ onOpen }: { onOpen: () => void }) {
         <div ref={cursor} aria-hidden className="hero-magnifier">
           <span className="hero-magnifier__glow" />
           <img
-            src="/images/cursor-magnifier.svg"
+            src="/images/cursor-magnifier.webp"
             alt=""
-            width={32}
-            height={32}
+            width={40}
+            height={42}
             draggable={false}
             className="hero-magnifier__image"
           />
