@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 
 import { Lightbox, PaletteRow, SceneCard } from '../components/Gallery'
+import { PixelOrb } from '../components/PixelOrb'
 import { ScrollFeature } from '../components/ScrollFeature'
 import { Button, ButtonLink, ScriptTitle, Signature } from '../components/ui'
 import { brand, home, photos, scenes } from '../content'
@@ -203,7 +204,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
   }
 
   return (
-    <section aria-labelledby="hero-title" className="mx-auto max-w-[980px] px-4 pt-10 sm:px-6 sm:pt-14">
+    <section aria-labelledby="hero-title" className="relative mx-auto max-w-[980px] px-4 pt-10 sm:px-6 sm:pt-14">
       <div className="text-center">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
           <ScriptTitle size="xl">
@@ -224,6 +225,19 @@ function Hero({ onOpen }: { onOpen: () => void }) {
         >
           {home.intro}
         </motion.p>
+      </div>
+
+      <div className="relative z-30 mt-7 flex animate-rise items-start justify-center gap-20 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-[126px] sm:mt-0 sm:justify-between lg:top-[150px]">
+        <PixelOrb
+          src={photos.pixelMoon}
+          label={home.orbs.moon}
+          className="pointer-events-auto size-[92px] sm:size-[104px] lg:size-[164px]"
+        />
+        <PixelOrb
+          src={photos.pixelStar}
+          label={home.orbs.star}
+          className="pixel-orb-group--right pointer-events-auto size-[92px] sm:size-[104px] lg:size-[164px]"
+        />
       </div>
 
       <motion.div

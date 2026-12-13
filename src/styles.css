@@ -212,6 +212,137 @@
     height: auto;
     filter: drop-shadow(0 1px 1px rgb(20 20 20 / 0.5)) drop-shadow(0 0 7px rgb(255 232 184 / 0.7));
   }
+  /* Two 3D pixel ornaments in the hero: a crescent and a star. Every layer is
+     one copy of the picture, pushed back along Z so the shape has thickness. */
+  .pixel-orb-group {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .pixel-orb {
+    position: absolute;
+    inset: 0;
+    perspective: 720px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    will-change: transform;
+  }
+  .pixel-orb:active {
+    cursor: grabbing;
+  }
+  .pixel-orb:focus-visible {
+    outline: 2.5px solid var(--color-blue);
+    outline-offset: 8px;
+    border-radius: 9999px;
+  }
+  .pixel-orb__glow {
+    position: absolute;
+    inset: -14%;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0.55;
+    background: radial-gradient(circle, rgb(255 246 214 / 0.75), rgb(246 230 202 / 0.28) 48%, transparent 72%);
+    transition: opacity 300ms ease;
+  }
+  .pixel-orb:hover .pixel-orb__glow,
+  .pixel-orb:focus-visible .pixel-orb__glow {
+    opacity: 1;
+  }
+  .pixel-orb__shadow {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 2%;
+    height: 16%;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgb(20 20 20 / 0.22), transparent 70%);
+    filter: blur(5px);
+  }
+  .pixel-orb__body {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg) rotateY(-22deg);
+    transition: transform 420ms var(--ease-out);
+  }
+  .pixel-orb:hover .pixel-orb__body,
+  .pixel-orb:focus-visible .pixel-orb__body {
+    transform: rotateX(-6deg) rotateY(-26deg) translateY(-4px);
+  }
+  .pixel-orb-group--right .pixel-orb__body {
+    transform: rotateX(-10deg) rotateY(20deg);
+  }
+  .pixel-orb-group--right .pixel-orb:hover .pixel-orb__body,
+  .pixel-orb-group--right .pixel-orb:focus-visible .pixel-orb__body {
+    transform: rotateX(-6deg) rotateY(24deg) translateY(-4px);
+  }
+  .pixel-orb__spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .pixel-orb__layer {
+    position: absolute;
+    inset: 0;
+  }
+  .pixel-orb__layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .pixel-orb__spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    background: #fff3c4;
+    box-shadow: 0 0 8px rgb(255 232 184 / 0.9);
+    animation: float 6s ease-in-out infinite;
+  }
+  .pixel-orb__spark--a {
+    left: 4%;
+    top: 16%;
+  }
+  .pixel-orb__spark--b {
+    right: 2%;
+    bottom: 24%;
+    width: 5px;
+    height: 5px;
+    animation-delay: -3s;
+  }
+  .pixel-orb__hint {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 4px;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--color-faint);
+    opacity: 0.5;
+    transition: opacity 250ms ease, color 250ms ease;
+  }
+  .pixel-orb-group:hover .pixel-orb__hint,
+  .pixel-orb:focus-visible ~ .pixel-orb__hint,
+  .pixel-orb-group:focus-within .pixel-orb__hint {
+    opacity: 1;
+    color: var(--color-tan-text);
+  }
+  .pixel-orb__reset {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 4px;
+    white-space: nowrap;
+    z-index: 1;
+  }
   .modal-in {
     animation: modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
