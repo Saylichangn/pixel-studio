@@ -21,7 +21,8 @@ const place = (node: HTMLDivElement | null, x: number, y: number) => {
   if (node) node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
 }
 
-/** A draggable 3D pixel ornament. The pointer turns it 32 degrees each way. */
+/** A draggable 3D pixel ornament. The pointer turns it 32 degrees each way,
+ *  left, right, up and down. */
 export function PixelOrb({ src, label, className }: { src: string; label: string; className?: string }) {
   const shell = useRef<HTMLDivElement>(null)
   const turner = useRef<HTMLDivElement>(null)
@@ -32,15 +33,16 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
   useEffect(() => {
     if (still()) return
 
-    const turn = (clientX: number) => {
+    const turn = (clientX: number, clientY: number) => {
       const across = clamp((clientX / window.innerWidth) * 2 - 1, -1, 1)
-      if (turner.current) turner.current.style.transform = `rotateY(${(across * MAX_TURN).toFixed(2)}deg)`
+      const down = clamp((clientY / window.innerHeight) * 2 - 1, -1, 1)
+      if (turner.current) turner.current.style.transform = `rotateX(${(-down * MAX_TURN).toFixed(2)}deg) rotateY(${(across * MAX_TURN).toFixed(2)}deg)`
     }
     const onMove = (e: globalThis.PointerEvent) => {
-      if (e.pointerType === 'mouse') turn(e.clientX)
+      if (e.pointerType === 'mouse') turn(e.clientX, e.clientY)
     }
     const faceFront = () => {
-      if (turner.current) turner.current.style.transform = 'rotateY(0deg)'
+      if (turner.current) turner.current.style.transform = 'rotateX(0deg) rotateY(0deg)'
     }
 
     window.addEventListener('pointermove', onMove, { passive: true })

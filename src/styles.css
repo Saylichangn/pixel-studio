@@ -286,12 +286,11 @@
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
-    transform: rotateX(-8deg);
     transition: transform 420ms var(--ease-out);
   }
   .pixel-orb:hover .pixel-orb__body,
   .pixel-orb:focus-visible .pixel-orb__body {
-    transform: rotateX(-4deg) translateY(-4px);
+    transform: translateY(-4px);
   }
   .pixel-orb__spin {
     position: absolute;
