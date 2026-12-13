@@ -219,7 +219,7 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
         <span aria-hidden className="pixel-orb__spark pixel-orb__spark--a" />
         <span aria-hidden className="pixel-orb__spark pixel-orb__spark--b" />
       </div>
-      {moved ? (
+      {moved && (
         <button
           type="button"
           onClick={putBack}
@@ -227,10 +227,6 @@ export function PixelOrb({ src, label, className }: { src: string; label: string
         >
           <RotateCcw aria-hidden className="size-3.5" /> {home.orbs.back}
         </button>
-      ) : (
-        <span aria-hidden className="pixel-orb__hint">
-          {home.drag}
-        </span>
       )}
     </div>
   )

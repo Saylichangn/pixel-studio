@@ -24,7 +24,7 @@ The interface is deliberately tactile. Pictures tilt towards the pointer, throw 
 
 - **A draggable ** — grab the big picture on the home page and move it. Movement is bounded so it cannot be lost off-screen, it stays where you drop it, and a **Put it back** button returns it home. A real drag never opens the lightbox; a clean click still does.
 - **A glowing pixel magnifier** — over the hero picture the pointer becomes a tiny pixel-art magnifying glass with a soft warm halo. It is click-through, never interferes with dragging or the lightbox, and is skipped on touch screens.
-- **Two 3D pixel ornaments** — a crescent moon and a star sit either side of the signature. Each one is a flat picture stacked 16 layers deep, so it has real thickness. Hover or focus to spin it, drag it (or use the arrow keys) to move it, and put it back with one click.
+- **A 3D pixel crescent** — a crescent moon sits beside the signature. It is a flat picture stacked 16 layers deep, so it has real thickness. Hover or focus to spin it, drag it (or use the arrow keys) to move it, and put it back with one click.
 - **Pointer-reactive gallery** — every scene card tilts in 3D, trails sparkles and lights up under the cursor.
 - **Colours from the picture itself** — the palette under each scene is sampled in the browser with a canvas, then reduced to four distinct colours. Click a swatch to copy its hex value.
 - **A full lightbox** — keyboard arrows, Escape, on-screen controls and touch swipe navigation.

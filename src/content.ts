@@ -25,7 +25,6 @@ export const photos = {
   pixelCabin: '/images/pixel-cabin.webp',
   greenhouse: '/images/greenhouse.webp',
   pixelMoon: '/images/pixel-moon.webp',
-  pixelStar: '/images/pixel-star.webp',
 } as const
 
 export type PhotoKey = keyof typeof photos
@@ -419,7 +418,6 @@ export const home = {
   copied: 'Copied',
   orbs: {
     moon: 'A 3D pixel crescent moon',
-    star: 'A 3D pixel star',
     hint: 'Hover or focus to spin it. Drag it, or use the arrow keys, to move it.',
     back: 'Put it back',
   },
