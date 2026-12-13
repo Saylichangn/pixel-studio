@@ -22,7 +22,7 @@ The interface is deliberately tactile. Pictures tilt towards the pointer, throw 
 
 ## Highlights
 
-- **A draggable hero** — grab the big picture on the home page and move it. Movement is bounded so it cannot be lost off-screen, it stays where you drop it, and a **Put it back** button returns it home. A real drag never opens the lightbox; a clean click still does.
+- **A draggable ** — grab the big picture on the home page and move it. Movement is bounded so it cannot be lost off-screen, it stays where you drop it, and a **Put it back** button returns it home. A real drag never opens the lightbox; a clean click still does.
 - **Pointer-reactive gallery** — every scene card tilts in 3D, trails sparkles and lights up under the cursor.
 - **Colours from the picture itself** — the palette under each scene is sampled in the browser with a canvas, then reduced to four distinct colours. Click a swatch to copy its hex value.
 - **A full lightbox** — keyboard arrows, Escape, on-screen controls and touch swipe navigation.
