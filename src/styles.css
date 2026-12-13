@@ -173,6 +173,46 @@
     background: radial-gradient(circle, rgb(255 246 214 / 0.28), transparent 65%);
     mix-blend-mode: screen;
   }
+  /* Over the hero picture the pointer becomes a small pixel magnifier. */
+  .hero-magnifier-target,
+  .hero-magnifier-target * {
+    cursor: zoom-in;
+  }
+  .hero-magnifier-on,
+  .hero-magnifier-on * {
+    cursor: none;
+  }
+  .hero-magnifier {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 120ms ease;
+    will-change: transform, opacity;
+  }
+  .hero-magnifier__glow {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 92px;
+    height: 92px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(255 240 205 / 0.5), rgb(255 232 182 / 0.16) 45%, transparent 72%);
+    mix-blend-mode: screen;
+    animation: cursor-light 2.8s ease-in-out infinite;
+  }
+  .hero-magnifier__image {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 1px 1px rgb(20 20 20 / 0.5)) drop-shadow(0 0 7px rgb(255 232 184 / 0.7));
+  }
   .modal-in {
     animation: modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -204,6 +244,18 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes cursor-light {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
   }
 }
 

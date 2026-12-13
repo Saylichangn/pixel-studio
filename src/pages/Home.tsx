@@ -1,6 +1,7 @@
 import { ArrowRight, Dice5, Hand, RotateCcw } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 
 import { Lightbox, PaletteRow, SceneCard } from '../components/Gallery'
 import { ScrollFeature } from '../components/ScrollFeature'
@@ -18,6 +19,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
   const card = useRef<HTMLDivElement>(null)
   const stars = useRef<HTMLDivElement>(null)
   const glow = useRef<HTMLSpanElement>(null)
+  const cursor = useRef<HTMLDivElement>(null)
   const [drift, setDrift] = useState(0)
   const [sparkles, setSparkles] = useState<HeroSparkle[]>([])
   const [moved, setMoved] = useState(false)
@@ -28,7 +30,11 @@ function Hero({ onOpen }: { onOpen: () => void }) {
   const drag = useRef({ id: -1, startX: 0, startY: 0, originX: 0, originY: 0, x: 0, y: 0, moved: false, fromButton: false })
 
   useEffect(() => {
-    const onScroll = () => setDrift(Math.min(26, window.scrollY * 0.05))
+    const onScroll = () => {
+      setDrift(Math.min(26, window.scrollY * 0.05))
+      if (cursor.current) cursor.current.style.opacity = '0'
+      handle.current?.classList.remove('hero-magnifier-on')
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -41,10 +47,26 @@ function Hero({ onOpen }: { onOpen: () => void }) {
     return `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${turn.toFixed(2)}deg) scale(${(1 + lift).toFixed(3)})`
   }
 
+  const showCursor = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    handle.current?.classList.add('hero-magnifier-on')
+    if (!cursor.current) return
+    cursor.current.style.transform = `translate3d(${e.clientX - 12}px, ${e.clientY - 12}px, 0)`
+    cursor.current.style.opacity = '1'
+  }
+
+  const hideCursor = () => {
+    if (cursor.current) cursor.current.style.opacity = '0'
+    handle.current?.classList.remove('hero-magnifier-on')
+  }
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const panel = handle.current
     if (!panel) return
     const rect = panel.getBoundingClientRect()
+
+    if (e.pointerType === 'mouse') showCursor(e)
+    else hideCursor()
 
     if (glow.current) {
       glow.current.style.left = `${e.clientX - rect.left}px`
@@ -98,6 +120,8 @@ function Hero({ onOpen }: { onOpen: () => void }) {
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (e.pointerType === 'mouse') showCursor(e)
+    else hideCursor()
     const el = card.current
     if (!el) return
     drag.current = {
@@ -144,6 +168,8 @@ function Hero({ onOpen }: { onOpen: () => void }) {
       handle.current.style.boxShadow = ''
     }
 
+    hideCursor()
+
     if (!wasMoved && !cancelled && fromButton) {
       onOpen()
       ignoreClick.current = performance.now() + 140
@@ -163,6 +189,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
   }
 
   const onLeave = (e: PointerEvent<HTMLDivElement>) => {
+    hideCursor()
     if (e.pointerType !== 'mouse' || drag.current.id !== -1) return
     if (frame.current) frame.current.style.transform = ''
     if (stars.current) stars.current.style.transform = ''
@@ -170,6 +197,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
   }
 
   const open = () => {
+    hideCursor()
     if (performance.now() < ignoreClick.current) return
     onOpen()
   }
@@ -209,13 +237,14 @@ function Hero({ onOpen }: { onOpen: () => void }) {
           <div
             ref={handle}
             onPointerDown={onDown}
+            onPointerEnter={showCursor}
             onPointerMove={onMove}
             onPointerUp={() => settle()}
             onPointerCancel={() => settle(true)}
             onPointerLeave={onLeave}
             onLostPointerCapture={() => settle()}
             onDragStart={(e) => e.preventDefault()}
-            className="doodle-bg relative cursor-grab touch-pan-y select-none rounded-panel p-3 shadow-card data-[dragging=true]:cursor-grabbing sm:p-5"
+            className="doodle-bg hero-magnifier-target relative touch-pan-y select-none rounded-panel p-3 shadow-card sm:p-5"
           >
             <div ref={stars} aria-hidden className="pointer-events-none absolute inset-0 z-10 transition-transform duration-300 ease-out">
               <span className="absolute left-[6%] top-[12%] size-1.5 rotate-45 animate-float bg-white/70" />
@@ -229,7 +258,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
               type="button"
               onClick={open}
               aria-label={`${featured.title}, ${featured.place}. ${home.dragHint} ${home.open}`}
-              className="relative block w-full cursor-grab overflow-hidden rounded-card bg-ink text-left transition-transform duration-200 ease-out active:cursor-grabbing"
+              className="relative block w-full overflow-hidden rounded-card bg-ink text-left transition-transform duration-200 ease-out"
             >
               <img
                 src={photos[featured.photo]}
@@ -267,6 +296,20 @@ function Hero({ onOpen }: { onOpen: () => void }) {
           </div>
         </div>
       </motion.div>
+      {createPortal(
+        <div ref={cursor} aria-hidden className="hero-magnifier">
+          <span className="hero-magnifier__glow" />
+          <img
+            src="/images/cursor-magnifier.svg"
+            alt=""
+            width={32}
+            height={32}
+            draggable={false}
+            className="hero-magnifier__image"
+          />
+        </div>,
+        document.body,
+      )}
     </section>
   )
 }
