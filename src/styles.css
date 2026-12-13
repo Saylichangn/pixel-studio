@@ -149,7 +149,7 @@
     pointer-events: none;
     background-image: url('/images/clouds.webp');
     background-repeat: repeat-x;
-    background-size: 1500px auto;
+    background-size: clamp(900px, 115vw, 1500px) auto;
     background-position: 0 88px;
     opacity: 0.45;
     transition: background-position 220ms linear;
@@ -157,7 +157,6 @@
   }
   @media (max-width: 640px) {
     .cloud-layer {
-      background-size: 900px auto;
       background-position: 0 60px;
       opacity: 0.4;
     }
