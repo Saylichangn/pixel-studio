@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { Footer, Nav, Toaster } from './components/Chrome'
+import { CloudLayer } from './components/CloudLayer'
 import { StoreProvider } from './lib/store'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
@@ -75,13 +76,14 @@ export function App() {
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <StoreProvider>
+          <CloudLayer />
           <ScrollToTop />
           <ScrollProgress />
           <a href="#main" className="sr-only z-[70] rounded-control bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
             Skip to content
           </a>
           <Nav />
-          <main id="main" tabIndex={-1} className="outline-none">
+          <main id="main" tabIndex={-1} className="relative z-[1] outline-none">
             <Pages />
           </main>
           <Footer />

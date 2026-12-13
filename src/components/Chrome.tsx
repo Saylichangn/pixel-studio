@@ -102,7 +102,7 @@ export function Nav() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line px-4 pb-10 pt-14 sm:mt-32">
+    <footer className="relative z-[1] mt-24 border-t border-line px-4 pb-10 pt-14 sm:mt-32">
       <div className="mx-auto flex max-w-[1080px] flex-col items-center gap-6 text-center">
         <Signature name={brand.maker} />
         <p className="max-w-sm text-[15px] text-muted">{footer.note}</p>

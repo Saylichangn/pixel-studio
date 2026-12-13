@@ -24,6 +24,7 @@ The interface is deliberately tactile. Pictures tilt towards the pointer, throw 
 
 - **A draggable ** — grab the big picture on the home page and move it. Movement is bounded so it cannot be lost off-screen, it stays where you drop it, and a **Put it back** button returns it home. A real drag never opens the lightbox; a clean click still does.
 - **A glowing pixel magnifier** — over the hero picture the pointer becomes a tiny pixel-art magnifying glass with a soft warm halo. It is click-through, never interferes with dragging or the lightbox, and is skipped on touch screens.
+- **A sky of pixel clouds** — a pale band of clouds sits behind the whole page and slides gently to the right as you scroll. It is a fixed layer under the content, and it holds still when the system asks for reduced motion.
 - **A 3D pixel crescent** — a crescent moon sits beside the signature. It is a flat picture stacked 16 layers deep, so it has real thickness. Move the pointer and it turns up to 16 degrees each way, drag it (or use the arrow keys) to move it, and put it back with one click.
 - **Pointer-reactive gallery** — every scene card tilts in 3D, trails sparkles and lights up under the cursor.
 - **Colours from the picture itself** — the palette under each scene is sampled in the browser with a canvas, then reduced to four distinct colours. Click a swatch to copy its hex value.
@@ -95,8 +96,9 @@ The dev server runs at **http://localhost:5356**.
 ├─ src/
 │  ├─ components/
 │  │  ├─ Chrome.tsx        # navigation, footer and toasts
+│  │  ├─ CloudLayer.tsx    # the pixel clouds that drift with the scroll
 │  │  ├─ Gallery.tsx       # scene cards, palette extraction and lightbox
-│  │  ├─ PixelOrb.tsx      # the draggable 3D pixel ornaments in the hero
+│  │  ├─ PixelOrb.tsx      # the draggable 3D pixel ornament in the hero
 │  │  ├─ Overlay.tsx       # drawers and focus trapping
 │  │  ├─ ScrollFeature.tsx # scroll-driven glasshouse scene
 │  │  ├─ ProductCard.tsx   # legacy leather-goods card

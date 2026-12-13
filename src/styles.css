@@ -139,6 +139,29 @@
     text-decoration-color: var(--color-tan);
     color: var(--color-tan-text);
   }
+  /* Pixel clouds behind the page. The layer is fixed; CloudLayer.tsx slides
+     its background to the right as the page scrolls. */
+  .cloud-layer {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 70vh;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/images/clouds.webp');
+    background-repeat: repeat-x;
+    background-size: 1500px auto;
+    background-position: 0 88px;
+    opacity: 0.45;
+    transition: background-position 220ms linear;
+    will-change: background-position;
+  }
+  @media (max-width: 640px) {
+    .cloud-layer {
+      background-size: 900px auto;
+      background-position: 0 60px;
+      opacity: 0.4;
+    }
+  }
   /* Cream card with a tiled doodle pattern of tools and spools. */
   .doodle-bg {
     background-color: var(--color-cream);

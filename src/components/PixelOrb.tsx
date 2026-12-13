@@ -9,7 +9,7 @@ import { cx } from '../lib/cx'
 const LAYERS = 16
 const STEP = 2.4
 /** The most it may turn each way, in degrees. */
-const MAX_TURN = 16
+const MAX_TURN = 32
 const LIMIT = { x: 84, y: 60 }
 const KEY_STEP = 14
 
@@ -21,7 +21,7 @@ const place = (node: HTMLDivElement | null, x: number, y: number) => {
   if (node) node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
 }
 
-/** A draggable 3D pixel ornament. The pointer turns it 16 degrees each way. */
+/** A draggable 3D pixel ornament. The pointer turns it 32 degrees each way. */
 export function PixelOrb({ src, label, className }: { src: string; label: string; className?: string }) {
   const shell = useRef<HTMLDivElement>(null)
   const turner = useRef<HTMLDivElement>(null)
